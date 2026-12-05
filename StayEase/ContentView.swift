@@ -6,22 +6,23 @@ import SwiftData
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var hotels: [Hotel]
+    let locationManager: LocationManager
 
     var body: some View {
         TabView {
-            ExploreView()
+            ExploreView(locationManager: locationManager)
                 .tabItem {
                     Image(systemName: "magnifyingglass")
                     Text("Explore")
                 }
 
-            Text("Map coming soon")
+            MapScreenView(locationManager: locationManager)
                 .tabItem {
                     Image(systemName: "map.fill")
                     Text("Map")
                 }
 
-            Text("My Trips coming soon")
+            TripsView()
                 .tabItem {
                     Image(systemName: "suitcase.fill")
                     Text("My Trips")
@@ -37,10 +38,12 @@ struct ContentView: View {
             addSampleHotelsFirstTime()
         }
     }
+
+    // Adds the sample hotels when there are no hotels saved
     func addSampleHotelsFirstTime() {
         if hotels.isEmpty {
             addSampleHotels(modelContext: modelContext)
-            try? modelContext.save()
+            try? modelContext.save()   // save straight away
         }
     }
 }

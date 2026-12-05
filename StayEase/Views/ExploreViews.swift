@@ -4,6 +4,8 @@
 //
 //  Created by Abdullah Almuhairi on 08/11/2026.
 //
+//
+
 import SwiftUI
 import SwiftData
 
@@ -16,9 +18,12 @@ struct ExploreView: View {
 
     @Query private var bookings: [Booking]
 
+    let locationManager: LocationManager
+
     @State private var searchText = ""
     @State private var sortChoice = "Name"
     @State private var favoritesOnly = false
+    @State private var isPresentingAddHotel = false
 
     let sortChoices = ["Name", "Price", "Rating"]
 
@@ -27,7 +32,6 @@ struct ExploreView: View {
             List {
                 Section {
                     TextField("Search hotel or city", text: $searchText)
-                        .autocapitalization(.none)
 
                     Picker("Sort by", selection: $sortChoice) {
                         ForEach(sortChoices, id: \.self) { choice in
@@ -48,8 +52,7 @@ struct ExploreView: View {
                     }
 
                     ForEach(shownHotels()) { hotel in
-                        // Temporary destination, replaced by HotelDetailView in step 5
-                        NavigationLink(destination: Text(hotel.name)) {
+                        NavigationLink(destination: HotelDetailView(hotel: hotel, locationManager: locationManager)) {
                             HotelRowView(hotel: hotel)
                         }
                     }
@@ -57,9 +60,20 @@ struct ExploreView: View {
                 }
             }
             .navigationTitle("Explore")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        isPresentingAddHotel = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $isPresentingAddHotel) {
+                HotelFormView(hotelToEdit: nil, locationManager: locationManager)
+            }
         }
     }
-
 
     func shownHotels() -> [Hotel] {
         var allHotels = hotelsByName
@@ -92,6 +106,7 @@ struct ExploreView: View {
 
             for booking in bookings {
                 if booking.hotel?.id == hotel.id {
+                    cancelReminder(bookingID: booking.id.uuidString)
                     modelContext.delete(booking)
                 }
             }

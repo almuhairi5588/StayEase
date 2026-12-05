@@ -12,7 +12,7 @@ struct RootView: View {
     @State private var showSplash = true
     @State private var seconds = 0
 
-    // Timer that fires every second
+    let locationManager: LocationManager
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -20,7 +20,7 @@ struct RootView: View {
             if showSplash {
                 SplashView()
             } else {
-                ContentView()
+                ContentView(locationManager: locationManager)
             }
         }
         .onReceive(timer) { _ in
@@ -39,11 +39,9 @@ struct RootView: View {
 struct SplashView: View {
     var body: some View {
         ZStack {
-            // Background colour that fills the whole screen
             Color.blue.ignoresSafeArea()
 
             VStack(spacing: 20) {
-                // App logo: a white rounded square with a building icon
                 ZStack {
                     RoundedRectangle(cornerRadius: 30)
                         .fill(Color.white)
