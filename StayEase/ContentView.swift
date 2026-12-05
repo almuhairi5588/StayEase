@@ -28,7 +28,7 @@ struct ContentView: View {
                     Text("My Trips")
                 }
 
-            Text("Profile coming soon")
+            ProfileView(locationManager: locationManager)
                 .tabItem {
                     Image(systemName: "person.crop.circle")
                     Text("Profile")

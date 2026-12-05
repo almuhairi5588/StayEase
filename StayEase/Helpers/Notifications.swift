@@ -42,3 +42,6 @@ func scheduleCheckInReminder(bookingID: String, hotelName: String, checkIn: Date
 func cancelReminder(bookingID: String) {
     UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [bookingID])
 }
+func cancelAllReminders() {
+    UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+}
