@@ -11,7 +11,7 @@ import UserNotifications
 
 func requestNotificationPermission() {
     UNUserNotificationCenter.current().requestAuthorization(
-        options: [.alert, .badge, .sound] // What kind of notifications to allow
+        options: [.alert, .badge, .sound]
     ) { granted, error in
         if granted {
             print("✅ Permission granted")

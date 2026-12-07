@@ -38,12 +38,10 @@ struct ContentView: View {
             addSampleHotelsFirstTime()
         }
     }
-
-    // Adds the sample hotels when there are no hotels saved
     func addSampleHotelsFirstTime() {
         if hotels.isEmpty {
             addSampleHotels(modelContext: modelContext)
-            try? modelContext.save()   // save straight away
+            try? modelContext.save()
         }
     }
 }

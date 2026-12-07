@@ -31,7 +31,6 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             Form {
-                // Header, like the "Nesting Stack Views" example in Unit 2.1
                 Section {
                     HStack(spacing: 16) {
                         Image(systemName: "person.circle.fill")
@@ -110,7 +109,6 @@ struct ProfileView: View {
                     }
                     .foregroundColor(.red)
                     .alert(isPresented: $showResetAlert) {
-                        // An alert with two buttons asks "Are you sure?"
                         Alert(title: Text("Reset all data?"),
                               message: Text("All bookings and hotels you added will be deleted. Your profile stays."),
                               primaryButton: .destructive(Text("Reset"), action: {

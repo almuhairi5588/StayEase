@@ -67,8 +67,6 @@ func addSampleHotels(modelContext: ModelContext) {
               iconName: "building.2.fill", colorName: "Pink",
               hasWifi: true, hasPool: true, hasSpa: true, hasGym: true, hasParking: false, hasBreakfast: true)
     ]
-
-    // Create (Insert) each hotel into SwiftData
     for hotel in hotels {
         modelContext.insert(hotel)
     }

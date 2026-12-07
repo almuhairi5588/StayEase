@@ -48,12 +48,8 @@ struct HotelDetailView: View {
                     }
                 }
                 .onTapGesture(count: 2) {
-                    hotel.isFavorite = !hotel.isFavorite   // Update
+                    hotel.isFavorite = !hotel.isFavorite
                 }
-
-                Text("Tip: double-tap the picture to add it to your favourites.")
-                    .font(.caption)
-                    .foregroundColor(.gray)
             }
 
             Section("About") {
